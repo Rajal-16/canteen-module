@@ -1,0 +1,63 @@
+<nav>
+
+
+    <h2>Canteen Management</h2>
+
+    <div>
+
+        <a [routerLink]="role === 'admin' ? '/admin' : '/student'" routerLinkActive="active-link" class="nav-link">
+
+            Dashboard
+
+        </a>
+
+        @if(role === 'student'){
+
+        <a routerLink="/cart" routerLinkActive="active-link" class="nav-link">
+
+            Cart 
+            @if(cartCount!=0){
+                ({{cartCount}})
+            }
+
+        </a>
+
+        <a routerLink="/student-orders" routerLinkActive="active-link" class="nav-link">
+
+            My Orders
+
+        </a>
+
+        }
+
+        @if(role === 'admin'){
+
+        <a routerLink="/admin-orders" routerLinkActive="active-link" class="nav-link">
+
+            Orders
+
+        </a>
+
+        <a routerLink="/foods" routerLinkActive="active-link" class="nav-link">
+
+            Foods
+
+        </a>
+
+        <a routerLink="/add-food" routerLinkActive="active-link" class="nav-link">
+
+            Add Food
+
+        </a>
+
+        }
+
+        <button class="logout-btn" (click)="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</nav>

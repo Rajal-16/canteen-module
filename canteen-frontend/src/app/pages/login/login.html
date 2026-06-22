@@ -1,0 +1,90 @@
+<form
+  [formGroup]="loginForm"
+  (ngSubmit)="login()">
+
+  <h2>Welcome Back</h2>
+
+  <p class="subtitle">
+    Login to your account
+  </p>
+
+<input
+ type="email"
+ placeholder="Enter Email"
+ formControlName="email">
+
+@if(
+loginForm.get('email')?.touched &&
+loginForm.get('email')?.errors?.['required']
+){
+
+
+<small class="error">
+  Email is required
+</small>
+
+}
+
+@if(
+loginForm.get('email')?.touched &&
+loginForm.get('email')?.errors?.['email']
+){
+
+
+<small class="error">
+  Enter valid email
+</small>
+
+
+}
+
+<input
+ type="password"
+ placeholder="Enter Password"
+ formControlName="password">
+
+@if(
+loginForm.get('password')?.touched &&
+loginForm.get('password')?.errors?.['required']
+){
+
+
+<small class="error">
+  Password is required
+</small>
+
+
+}
+
+@if(
+loginForm.get('password')?.touched &&
+loginForm.get('password')?.errors?.['minlength']
+){
+
+
+<small class="error">
+  Password must be at least 6 characters
+</small>
+
+
+}
+
+  <button type="submit">
+    Login
+  </button>
+
+  <p class="signup-text">
+
+
+Don't have an account?
+
+<a routerLink="/register">
+
+  Sign Up
+
+</a>
+
+
+  </p>
+
+</form>

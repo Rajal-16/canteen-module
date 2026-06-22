@@ -1,0 +1,78 @@
+<app-navbar></app-navbar>
+<br><br>
+<div class="stats-container">
+
+  <div class="stat-card users">
+    
+    <p><b>Total Students</b></p>
+    <h2>{{ totalUsers }}</h2>
+  </div>
+
+  <div class="stat-card foods">
+    <p><b>Total Foods</b></p>
+    <h2>{{ totalFoods }}</h2>
+   
+  </div>
+
+  <div class="stat-card orders">
+    <p><b>Total Orders</b></p>
+    <h2>{{ totalOrders }}</h2>
+   
+  </div>
+
+  <div class="stat-card revenue">
+    <p><b>Revenue</b></p>
+    <h2>₹{{ totalRevenue }}</h2>
+   
+  </div>
+
+</div>
+
+<div class="recent-orders">
+
+  <h2>Recent Orders</h2>
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>Order ID</th>
+        <th>Student</th>
+        <th>Amount</th>
+        <th>Status</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let order of recentOrders">
+
+        <td>#{{ order.id }}</td>
+
+        <td>{{ order.full_name }}</td>
+
+        <td>₹{{ order.total_amount }}</td>
+
+        <td>
+
+          <span
+            [class.pending]="order.status==='Pending'"
+            [class.completed]="order.status==='Completed'">
+
+            {{ order.status }}
+
+          </span>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

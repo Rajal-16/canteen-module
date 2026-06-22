@@ -1,0 +1,35 @@
+<app-navbar></app-navbar>
+
+<div class="food-container">
+
+  <div
+    class="food-card"
+    *ngFor="let food of foods">
+
+    <div class="food-info">
+
+      <h3>{{ food.food_name }}</h3>
+
+      <p>{{ food.description }}</p>
+
+      <div class="price-row">
+
+        <span class="price">
+          ₹{{ food.price }}
+        </span>
+
+        <button
+          class="cart-btn"
+          (click)="addToCart(food)">
+
+          Add To Cart
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

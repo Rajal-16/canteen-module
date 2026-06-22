@@ -1,0 +1,85 @@
+<app-navbar></app-navbar>
+
+<table class="cart-table" *ngIf="cartItems.length > 0">
+
+  <thead>
+    <tr>
+      <th>Food Name</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr *ngFor="let item of cartItems">
+
+      <td>{{ item.food_name }}</td>
+
+      <td>₹{{ item.price }}</td>
+
+      <td>
+
+        <div class="qty-section">
+
+          <button
+            (click)="decrease(item.id)">
+            -
+          </button>
+
+          <span>
+            {{ item.quantity }}
+          </span>
+
+          <button
+            (click)="increase(item.id)">
+            +
+          </button>
+
+        </div>
+
+      </td>
+
+      <td>
+        ₹{{ item.price * item.quantity }}
+      </td>
+
+      <td>
+
+        <button
+          class="remove-btn"
+          (click)="remove(item.id)">
+          Remove
+        </button>
+
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table>
+
+@if(cartItems.length === 0){
+ <div class="empty">
+   <h1>Cart is Empty</h1>
+ </div>
+}
+
+<div class="cart-footer">
+
+  <div class="total-price">
+    Total Amount: ₹{{ total }}
+  </div>
+
+  <button
+    class="order-btn"
+    (click)="placeOrder()">
+
+    Place Order
+
+  </button>
+
+</div>

@@ -1,0 +1,113 @@
+<app-navbar></app-navbar>
+
+<div class="form-card">
+
+  <h2>Add Food</h2>
+
+  <form
+    [formGroup]="foodForm"
+    (ngSubmit)="addFood()">
+
+
+<div class="form-group">
+
+  <label>Food Name</label>
+
+  <input
+    type="text"
+    formControlName="food_name">
+
+  @if(
+    foodForm.get('food_name')?.touched &&
+    foodForm.get('food_name')?.errors?.['required']
+  ){
+    <small class="error">
+      Food Name is required
+    </small>
+  }
+
+  @if(
+    foodForm.get('food_name')?.touched &&
+    foodForm.get('food_name')?.errors?.['minlength']
+  ){
+    <small class="error">
+      Minimum 3 characters required
+    </small>
+  }
+
+</div>
+
+<div class="form-group">
+
+  <label>Description</label>
+
+  <textarea
+    rows="4"
+    formControlName="description">
+  </textarea>
+
+  @if(
+    foodForm.get('description')?.touched &&
+    foodForm.get('description')?.errors?.['required']
+  ){
+    <small class="error">
+      Description is required
+    </small>
+  }
+
+  @if(
+    foodForm.get('description')?.touched &&
+    foodForm.get('description')?.errors?.['minlength']
+  ){
+    <small class="error">
+      Minimum 10 characters required
+    </small>
+  }
+
+</div>
+
+<div class="form-group">
+
+  <label>Price</label>
+
+  <input
+    type="number"
+    formControlName="price">
+
+  @if(
+    foodForm.get('price')?.touched &&
+    foodForm.get('price')?.errors?.['required']
+  ){
+    <small class="error">
+      Price is required
+    </small>
+  }
+
+  @if(
+    foodForm.get('price')?.touched &&
+    foodForm.get('price')?.errors?.['min']
+  ){
+    <small class="error">
+      Price must be greater than 0
+    </small>
+  }
+
+  <input
+  type="text"
+  placeholder="Image URL"
+ formControlName="image_url">
+
+</div>
+
+<button
+  type="submit"
+  class="submit-btn">
+
+  Add Food
+
+</button>
+
+
+  </form>
+
+</div>

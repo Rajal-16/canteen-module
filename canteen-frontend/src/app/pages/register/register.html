@@ -1,0 +1,81 @@
+<form [formGroup]="registerForm" (ngSubmit)="register()">
+
+  <h2>Create Account</h2>
+
+  <p class="subtitle">
+    Register to access the canteen system
+  </p>
+
+  <input type="text" placeholder="Full Name" formControlName="full_name">
+
+  @if(
+  registerForm.get('full_name')?.touched &&
+  registerForm.get('full_name')?.errors?.['required']
+  ){ <small class="error">
+    Full Name is required </small>
+  }
+
+  @if(
+  registerForm.get('full_name')?.touched &&
+  registerForm.get('full_name')?.errors?.['minlength']
+  ){ <small class="error">
+    Minimum 3 characters required </small>
+  }
+
+  <input type="email" placeholder="Email" formControlName="email">
+
+  @if(
+  registerForm.get('email')?.touched &&
+  registerForm.get('email')?.errors?.['required']
+  ){ <small class="error">
+    Email is required </small>
+  }
+
+  @if(
+  registerForm.get('email')?.touched &&
+  registerForm.get('email')?.errors?.['email']
+  ){ <small class="error">
+    Enter valid email </small>
+  }
+
+  <input type="password" placeholder="Password" formControlName="password">
+
+  @if(
+  registerForm.get('password')?.touched &&
+  registerForm.get('password')?.errors?.['required']
+  ){ <small class="error">
+    Password is required </small>
+  }
+
+  @if(
+  registerForm.get('password')?.touched &&
+  registerForm.get('password')?.errors?.['minlength']
+  ){ <small class="error">
+    Password must be at least 6 characters </small>
+  }
+
+  <select formControlName="role">
+
+    <option value="student"> Student</option>
+    <option value="admin">Admin</option>
+
+  </select>
+
+  <button type="submit">
+    Register
+  </button>
+
+  <p class="login-text">
+
+    Already have an account?
+
+    <a routerLink="/login">
+
+      Login
+
+    </a>
+
+
+  </p>
+
+</form>

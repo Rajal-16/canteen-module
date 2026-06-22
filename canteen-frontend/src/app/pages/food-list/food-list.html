@@ -1,0 +1,203 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+
+  <h1>Food List</h1>
+
+  <div class="search-container">
+
+    <input type="text" placeholder="Search Food..." [(ngModel)]="searchText" (input)="searchFoods()">
+
+    &nbsp;
+
+    <button class="delete-selected-btn" (click)="deleteSelectedFoods()">
+
+      Delete Selected
+
+    </button>
+
+    <button class="delete-all-btn" (click)="deleteAllFoods()">
+
+      Delete All
+
+    </button>
+
+  </div>
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>
+
+          <input type="checkbox" [checked]="isAllSelected()" (change)="toggleSelectAll($event)">
+
+        </th>
+
+        <th>
+
+          ID
+
+          <button class="sort-btn" (click)="sort('id')">
+
+            ⇅
+
+          </button>
+
+        </th>
+
+        <th>
+
+          Food Name
+
+          <button class="sort-btn" (click)="sort('food_name')">
+
+            ⇅
+
+          </button>
+
+        </th>
+
+        <th>
+          Description
+
+           <button class="sort-btn" (click)="sort('description')">
+
+            ⇅
+
+          </button>
+        </th>
+
+
+        <th>
+         price
+
+         <button class="sort-btn" (click)="sort('price')">
+
+            ⇅
+
+          </button>
+        </th>
+  
+        <th>
+          Action
+        </th>
+
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr class="search-row">
+
+        <td></td>
+
+        <td>
+
+          <input type="text" placeholder="Search ID" [(ngModel)]="searchId" (input)="searchFoods()">
+
+        </td>
+
+        <td>
+
+          <input type="text" placeholder="Search Food Name" [(ngModel)]="searchFoodName" (input)="searchFoods()">
+
+        </td>
+
+        <td>
+
+          <input type="text" placeholder="Search Description" [(ngModel)]="searchDescription" (input)="searchFoods()">
+
+        </td>
+          <td>
+
+          <input type="text" placeholder="Search Price" [(ngModel)]="searchPrice" (input)="searchFoods()">
+
+        </td>
+
+       
+        <td></td>
+        
+
+      </tr>
+
+      <tr *ngFor="let food of foods">
+
+        <td>
+
+          <input type="checkbox" [checked]="isSelected(food.id)" (change)="toggleSelection(food.id,$event)">
+
+        </td>
+
+        <td>
+          {{ food.id }}
+        </td>
+
+        <td>
+          {{ food.food_name }}
+        </td>
+
+        <td>
+          {{ food.description }}
+        </td>
+
+        <td>
+          {{ food.price }}
+        </td>
+
+        @if(role === 'admin'){
+
+        <td>
+
+          <button class="edit-btn" [routerLink]="['/edit-food', food.id]">
+
+            Edit
+
+          </button>
+
+          <button class="delete-btn" (click)="deleteFood(food.id)">
+
+            Delete
+
+          </button>
+
+        </td>
+
+        }
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <div class="pagination">
+
+    <button (click)="prevPage()" [disabled]="currentPage===1">
+
+      Previous
+
+    </button>
+
+    <span>
+
+      Page
+      {{ currentPage }}
+      of
+      {{ totalPages }}
+
+    </span>
+
+    <button (click)="nextPage()" [disabled]="currentPage===totalPages">
+
+      Next
+
+    </button>
+
+  </div>
+
+</div>
