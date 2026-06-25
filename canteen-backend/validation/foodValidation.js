@@ -5,7 +5,8 @@ const addUpdateFoodValidation = (req,rs,next)=>{
     const schema=joi.object({
         food_name:joi.string().min(3).max(25).required(),
         description:joi.string().min(5).max(50).required(),
-        price:joi.number().required()
+        price:joi.number().required(),
+        image_url:joi.required()
     })
 
     const result = schema.validate(req.body);

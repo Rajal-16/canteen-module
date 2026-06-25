@@ -18,12 +18,11 @@ export class FoodService {
 
   }
 
-  addFood(data: any) {
+  addFood(formData: any) {
 
   return this.http.post(
     this.apiUrl,
-    data
-   
+   formData
   );
 
 }

@@ -43,15 +43,22 @@ price: [
     Validators.required,
     Validators.min(1)
   ]
-],
-
-  image_url: [
-    '',
-    Validators.required
-  ]
-
+]
 
 });
+
+selectedFile: File | null = null;
+
+onFileSelected(event: Event): void {
+
+  const input = event.target as HTMLInputElement;
+
+  if (input.files && input.files.length > 0) {
+
+    this.selectedFile = input.files[0];
+
+  }
+}
 
 addFood() {
 
@@ -62,8 +69,37 @@ if (this.foodForm.invalid) {
   return;
 }
 
-this.foodService
-  .addFood(this.foodForm.value)
+  if (!this.selectedFile) {
+
+    alert('Please select an image');
+    return;
+
+  }
+
+   const formData = new FormData();
+
+  formData.append(
+    'food_name',
+    this.foodForm.value.food_name
+  );
+
+  formData.append(
+    'description',
+    this.foodForm.value.description
+  );
+
+  formData.append(
+    'price',
+    this.foodForm.value.price
+  );
+
+  formData.append(
+    'image',
+    this.selectedFile
+  );
+
+
+ this.foodService.addFood(formData)
   .subscribe({
 
     next: () => {

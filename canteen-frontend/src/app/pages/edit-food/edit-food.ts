@@ -1,5 +1,5 @@
-import { Component,inject,OnInit,ChangeDetectorRef } from '@angular/core';
-import { FormBuilder,FormGroup,Validators,ReactiveFormsModule } from '@angular/forms';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FoodService } from '../../services/food';
 import { CommonModule } from '@angular/common';
@@ -8,7 +8,7 @@ import { Navbar } from '../../components/navbar/navbar';
 @Component({
   selector: 'app-edit-food',
   standalone: true,
-  imports: [CommonModule,ReactiveFormsModule,Navbar],
+  imports: [CommonModule, ReactiveFormsModule, Navbar],
   templateUrl: './edit-food.html',
   styleUrl: './edit-food.css',
 })
@@ -60,6 +60,30 @@ export class EditFood implements OnInit {
 
   }
 
+  selectedFile: File | null = null;
+
+  previewUrl: string | null = null;
+
+  oldImageUrl: string = '';
+
+  onFileSelected(event: Event): void {
+
+  const input = event.target as HTMLInputElement;
+
+  if (input.files?.length) {
+
+    this.selectedFile = input.files[0];
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      this.previewUrl = reader.result as string;
+    };
+
+    reader.readAsDataURL(this.selectedFile);
+  }
+}
+
   loadFood() {
 
 
@@ -74,6 +98,12 @@ export class EditFood implements OnInit {
             description: res.data.description,
             price: res.data.price
           });
+
+          this.oldImageUrl = res.data.image_url;
+
+          this.previewUrl =
+            'http://localhost:5000/uploads/' +
+            res.data.image_url;
 
           this.cdr.detectChanges();
 
@@ -103,8 +133,38 @@ export class EditFood implements OnInit {
 
     }
 
-    this.foodService.updateFood( this.id, this.foodForm.value)
-      .subscribe({
+   const formData = new FormData();
+
+formData.append(
+  'food_name',
+  this.foodForm.value.food_name
+);
+
+formData.append(
+  'description',
+  this.foodForm.value.description
+);
+
+formData.append(
+  'price',
+  this.foodForm.value.price
+);
+
+formData.append(
+  'old_image',
+  this.oldImageUrl
+);
+
+if (this.selectedFile) {
+
+  formData.append(
+    'image',
+    this.selectedFile
+  );
+
+}
+
+this.foodService.updateFood(this.id,formData).subscribe({
 
         next: () => {
 

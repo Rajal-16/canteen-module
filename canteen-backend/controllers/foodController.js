@@ -34,15 +34,18 @@ exports.addFood = async (req, res) => {
   const {
     food_name,
     description,
-    price,
-    image_url
+    price
   } = req.body;
+
+    const image_url = req.file
+    ? req.file.filename
+    : null;
 
   try{
 
   await db.query(
     `INSERT INTO food_items
-     (food_name,description,price)
+     (food_name,description,price,image_url)
      VALUES(?,?,?,?)`,
     [food_name, description, price,image_url]
   );
@@ -73,18 +76,24 @@ exports.updateFood = async (req, res) => {
     price
   } = req.body;
 
+   const image_url = req.file
+    ? req.file.filename
+    : old_image;
+
   try{
 
   await db.query(
     `UPDATE food_items
      SET food_name=?,
          description=?,
-         price=?
+         price=?,
+         image_url=?
      WHERE id=?`,
     [
       food_name,
       description,
       price,
+       image_url,
       req.params.id
     ]
   );
@@ -273,6 +282,7 @@ exports.filterFoods = async (req, res) => {
       AND food_name LIKE ?
       AND description LIKE ?
       AND price LIKE ?
+      AND is_active=true;
       `,
       [
         `%${globalSearch}%`,

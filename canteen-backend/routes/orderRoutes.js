@@ -13,6 +13,7 @@ const {
 
 const auth = require('../middleware/authMiddleware');
 const role = require("../middleware/roleMiddleware");
+const upload = require('../middleware/uploadMiddleware');
 const { placeOrderValidaion, stateUpdateValidation } = require('../validation/orderValidaion');
 
 router.post(

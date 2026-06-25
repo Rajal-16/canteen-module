@@ -94,6 +94,27 @@
 
 </div>
 
+<div class="form-group">
+
+  <label>Food Image</label>
+
+  <input
+    type="file"
+    accept="image/*"
+    (change)="onFileSelected($event)">
+
+</div>
+
+@if(previewUrl){
+
+  <img
+    [src]="previewUrl"
+    width="150">
+
+}
+
+
+
 <button
   type="submit"
   class="update-btn">

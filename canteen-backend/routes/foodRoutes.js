@@ -6,6 +6,7 @@ const auth = require("../middleware/authMiddleware");
 const role = require("../middleware/roleMiddleware");
 const food = require("../controllers/foodController");
 const { addUpdateFoodValidation } = require("../validation/foodValidation");
+const upload = require('../middleware/uploadMiddleware');
 
 router.get(
   "/",
@@ -37,6 +38,7 @@ router.post(
   auth,
   addUpdateFoodValidation,
   role("admin"),
+   upload.single('image'),
   food.addFood
 );
 
@@ -44,6 +46,7 @@ router.put(
   "/:id",
   auth,
   role("admin"),
+   upload.single('image'),
   addUpdateFoodValidation,
   food.updateFood
 );

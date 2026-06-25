@@ -328,15 +328,14 @@ exports.filterOrders = async (req, res) => {
     const offset =
       (page - 1) * limit;
 
-    const allowedColumns = [
-      'id',
-      'total_amount',
-      'created_at'
-    ];
+    const allowedColumns = {
+       id: 'o.id',
+  full_name: 'u.full_name',
+  total_amount: 'o.total_amount',
+  created_at: 'o.created_at'
+    };
 
-    if (!allowedColumns.includes(sortBy)) {
-      sortBy = 'created_at';
-    }
+    const orderByColumn = allowedColumns[sortBy] || 'o.created_at';
 
     const sql = `
       SELECT
@@ -367,7 +366,7 @@ exports.filterOrders = async (req, res) => {
       AND o.status LIKE ?
       AND DATE_FORMAT(o.created_at,'%d/%m/%Y') LIKE ?
 
-      ORDER BY o.${sortBy} ${sortOrder}
+      ORDER BY ${orderByColumn} ${sortOrder}
 
       LIMIT ?
       OFFSET ?
